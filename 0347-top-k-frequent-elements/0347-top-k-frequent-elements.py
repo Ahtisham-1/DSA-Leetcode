@@ -1,6 +1,15 @@
 class Solution:
     def topKFrequent(self, nums: list[int], k: int) -> list[int]:
-        findDicts = {}
+        count = {}
+        bucket = [[] for _ in range(len(nums) + 1)]
         for num in nums:
-            findDicts[num] = findDicts.get(num, 0) + 1
-        return sorted(findDicts , key=findDicts.get , reverse=True)[:k]
+            count[num] = count.get(num, 0) + 1
+        for num, freq in count.items():
+            bucket[freq].append(num)
+
+        res = []
+        for i in range(len(bucket) - 1, 0, -1):
+            for num in bucket[i]:
+                res.append(num)
+                if len(res) == k:
+                    return res
