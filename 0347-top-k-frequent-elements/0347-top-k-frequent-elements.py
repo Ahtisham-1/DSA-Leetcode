@@ -1,15 +1,16 @@
 class Solution:
     def topKFrequent(self, nums: list[int], k: int) -> list[int]:
         count = {}
-        bucket = [[] for _ in range(len(nums) + 1)]
-        for num in nums:
-            count[num] = count.get(num, 0) + 1
-        for num, freq in count.items():
-            bucket[freq].append(num)
+        freq = [[] for i in range(len(nums) + 1)]
+
+        for i in nums:
+            count[i] = count.get(i, 0) + 1
+        for n, c in count.items():
+            freq[c].append(n)
 
         res = []
-        for i in range(len(bucket) - 1, 0, -1):
-            for num in bucket[i]:
-                res.append(num)
+        for i in range(len(freq) - 1, 0, -1):
+            for n in freq[i]:
+                res.append(n)
                 if len(res) == k:
                     return res
