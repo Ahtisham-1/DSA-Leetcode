@@ -3,15 +3,13 @@ class Solution:
         if len(s) != len(t):
             return False
 
-        count_for_s = {}
-        count_for_t = {}
+        string_s = {}
+        string_t = {}
+        for index, value in enumerate(s):
+            string_s[value] = string_s.get(value, 0) + 1
+        for index, value in enumerate(t):
+            string_t[value] = string_t.get(value, 0) + 1
 
-        for ch in s:
-            count_for_s[ch] = count_for_s.get(ch, 0) + 1
-
-        for ch in t:
-            count_for_t[ch] = count_for_t.get(ch, 0) + 1
-
-        if count_for_s == count_for_t:
+        if string_s == string_t:
             return True
         return False
