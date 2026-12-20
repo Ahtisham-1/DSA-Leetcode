@@ -1,9 +1,14 @@
 class Solution:
     def groupAnagrams(self, strs: list[str]) -> list[list[str]]:
-        groupDict = {}
-        for s in strs:
-            key = "".join(sorted(s))
-            if key not in groupDict:
-                groupDict[key] = []
-            groupDict[key].append(s)
-        return list(groupDict.values())
+        dic = {}
+        for word in strs:
+
+            sorted_word = "".join(sorted(word))
+            if sorted_word not in dic:
+                dic[sorted_word] = [word]
+            else:
+                dic[sorted_word].append(word)
+        return list(dic.values())
+        
+           
+                 
